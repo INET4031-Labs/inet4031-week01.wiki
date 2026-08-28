@@ -69,7 +69,7 @@ Sprint 7: Scrum Master = ___, System Admin = ___, QA = ___, Developers = ___
 - How you will notify each other when something is merged or when something breaks
 - What your expected response time is when a teammate is blocked on a task
 
-Record these norms. You will write them down in your Google Docs.
+Record these norms and write them down in your team's Google Docs.
 
 ---
 
@@ -77,7 +77,7 @@ Record these norms. You will write them down in your Google Docs.
 
 Before writing any configuration, get your version control environment in order. Every artifact you create in this course lives in the repo, or it does not exist.
 
-**Step 1.** Complete the following two GitHub Skills tutorials after creating your team repo and adding your team members as collaborators. These cover the basics you will use throughout the semester.
+**Step 1.** Complete the following two GitHub Skills tutorials before creating your team repo and adding your team members as collaborators. These cover the basics you will use throughout the semester.
 
 - [Introduction to GitHub](https://github.com/skills/introduction-to-github)
 - [Introduction to Git](https://github.com/skills/introduction-to-git)
@@ -414,8 +414,6 @@ Tickets to open:
 - Add `app-stack` role to `ansible/site.yml`
 - Run Week 2 validation checks and check script
 - Update Google Doc with Week 2 reflections and storage check
-
----
 
 ---
 
