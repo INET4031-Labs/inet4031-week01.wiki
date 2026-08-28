@@ -28,7 +28,7 @@ This is the first synchronous lab session. There is no prior sprint to review. U
 
 ### Part 1: Team Roles and Sprint Structure
 
-Before assigning roles, discuss the following questions as a group. You do not need to write your answers yet. Record your answers in the team Google Doc (created in Part 3) after the lab session.
+Before assigning roles, discuss the following questions as a group. You do not need to write your answers yet.
 
 **Discussion (whole group, before role assignments):**
 
@@ -47,11 +47,11 @@ After the discussion, assign roles for Sprint 1.
 | QA | 1 | Runs all validation checks, signs off before deliverables are submitted |
 | Developer | 2-3 | Writes configuration files, sets up tooling, follows lab steps |
 
-**Step 1.** Create a GitHub repository and add your teammates as collaborators. As a group, decide who holds each role for Sprint 1. Write it down now. You will commit this to the repo in Part 2.
+**Step 1.** Create a shared Google Docs that each team member has access to. As a group, decide who holds each role for Sprint 1.
 
 **Step 2.** Build your 7-sprint rotation schedule.
 
-Every team member must hold Scrum Master, System Admin, and QA at least once across the seven sprints. With 4-6 members and 7 sprints, plan this now to avoid conflicts later. Create your  the table in your Google document in the following format:
+Every team member must hold Scrum Master, System Admin, and QA at least once across the seven sprints. With 4-6 members and 7 sprints, plan this now to avoid conflicts later. Create your the table in your Google document in the following format:
 
 ```
 Sprint 1: Scrum Master = ___, System Admin = ___, QA = ___, Developers = ___
@@ -69,7 +69,7 @@ Sprint 7: Scrum Master = ___, System Admin = ___, QA = ___, Developers = ___
 - How you will notify each other when something is merged or when something breaks
 - What your expected response time is when a teammate is blocked on a task
 
-Record these norms. You will commit them to the repo in Part 2.
+Record these norms. You will write them down in your Google Docs.
 
 ---
 
@@ -77,7 +77,7 @@ Record these norms. You will commit them to the repo in Part 2.
 
 Before writing any configuration, get your version control environment in order. Every artifact you create in this course lives in the repo, or it does not exist.
 
-**Step 1.** Complete the following two GitHub Skills tutorials before creating your team repo. These cover the basics you will use throughout the semester.
+**Step 1.** Complete the following two GitHub Skills tutorials after creating your team repo and adding your team members as collaborators. These cover the basics you will use throughout the semester.
 
 - [Introduction to GitHub](https://github.com/skills/introduction-to-github)
 - [Introduction to Git](https://github.com/skills/introduction-to-git)
@@ -92,30 +92,30 @@ inet4031-team-[number]
 
 Replace `[number]` with your assigned team number (provided by the professor). Set visibility to **Public**. Add all teammates as collaborators with **Write** access under Settings > Collaborators.
 
-**Step 3.** Clone the repository into your team container. The System Admin leads this step while others verify the output.
+**Step 3.** Clone your team's repository, then pull in the Week 1 starter files from the course repo. The System Admin leads this step while others verify the output.
 
 ```bash
+# Clone your team's repository
 git clone https://github.com/[your-org-or-username]/inet4031-team-[number].git
 cd inet4031-team-[number]
+
+# Pull in the Week 1 starter files
+git clone https://github.com/INET4031-Labs/inet4031-week01.git temp-week01
+rm -rf temp-week01/.git
+cp -r temp-week01/. .
+rm -rf temp-week01
 ```
 
-You should see an empty repository directory with no files listed.
+> **Why remove `temp-week01/.git` before copying it in?** If you skip that step, you'd end up with a second, independent Git repository nested inside your team's repository. Git would track your team repo but ignore everything inside `temp-week01`, so none of the starter files would actually show up when you check `git status`.
 
-**Step 4.** Create the top-level directory structure. This structure anticipates tooling you will add in future sprints.
+**Step 5.** Go into `README.md` at the repo root and update the markdown file with the following information. Include: your team name, team roster (names), a one-paragraph project description, and a placeholder line for the Google Doc link. You will fill in the link during Part 3.
 
-```bash
-mkdir -p ansible week-1 week-2 week-3 week-4 week-5 week-6 week-7 week-8 week-9 scripts
-```
-
-**Step 5.** Create `README.md` at the repo root. Include: your team name, team roster (names and UMN IDs), a one-paragraph project description, and a placeholder line for the Google Doc link. You will fill in the link during Part 3.
-
-**Step 6.** Create `team-charter.md` at the repo root. This file must include all of the following:
+**Step 6.** Modify the `team-charter.md` at the repo root. This file must include all of the following:
 
 - Team name and full roster
 - Sprint 1 role assignments
 - Full 7-sprint rotation schedule
 - One-sentence description of each role
-- Communication norms from Part 1 Step 3
 - Three decisions the team made about how you will operate the container together (for example: who is responsible for committing playbook changes, how you will handle merge conflicts, what your team will do if the container behaves unexpectedly)
 
 **Step 7.** Commit and push both files.
@@ -186,7 +186,7 @@ git push origin main
 **Step 4.** Install Ansible inside the container if it is not already present.
 
 ```bash
-apt-get update && apt-get install -y ansible
+sudo def install -y ansible core
 ```
 
 Verify the installation succeeded:
@@ -195,7 +195,7 @@ Verify the installation succeeded:
 ansible --version
 ```
 
-You should see a version line starting with `ansible [core` or `ansible 2.`. If you see "command not found," check whether `apt-get` ran without errors and retry.
+You should see a version line starting with `ansible [core` or `ansible 2.`.
 
 **Step 5.** Create the Ansible directory structure inside the repo. The System Admin creates this while Developers observe and QA prepares to verify the output.
 
@@ -223,15 +223,13 @@ Open `ansible/site.yml` and copy & paste the following:
   hosts: localhost
   connection: local
   become: yes
-
   tasks:
-    - name: Update apt cache
-      apt:
+    - name: Update dnf cache
+      dnf:
         update_cache: yes
-        cache_valid_time: 3600
 
     - name: Ensure baseline packages are installed
-      apt:
+      dnf:
         name:
           - curl
           - git
@@ -240,10 +238,42 @@ Open `ansible/site.yml` and copy & paste the following:
           - python3-pip
         state: present
 
-    - name: Ensure Docker is installed
-      apt:
-        name: docker.io
+    - name: Ensure EPEL repository is enabled
+      dnf:
+        name: epel-release
         state: present
+
+    - name: Ensure Ansible is installed
+      dnf:
+        name: ansible-core
+        state: present
+
+    - name: Import Docker CE GPG key
+      ansible.builtin.rpm_key:
+        key: https://download.docker.com/linux/rhel/gpg
+        state: present
+
+    - name: Add Docker CE repository
+      ansible.builtin.get_url:
+        url: https://download.docker.com/linux/rhel/docker-ce.repo
+        dest: /etc/yum.repos.d/docker-ce.repo
+        mode: '0644'
+
+    - name: Ensure Docker is installed
+      dnf:
+        name:
+          - docker-ce
+          - docker-ce-cli
+          - containerd.io
+          - docker-compose-plugin
+        state: present
+        update_cache: yes
+
+    - name: Ensure Docker service is enabled and running
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: yes
 ```
 
 **Step 8.** Run the playbook to verify it executes without errors.
@@ -272,13 +302,7 @@ git commit -m "feat: initialize site.yml with baseline environment play"
 git push origin main
 ```
 
-**Step 11.** Create the Google Doc for your team. Open Google Drive using your UMN Google Workspace account (not personal Gmail). Create a new Google Doc titled:
-
-```
-INET 4031 Team [number] Reflections
-```
-
- Add the doc's URL (Ensure that the copy link allows access to all users within University of Minnesota) to `README.md` under a "Team Documents" section. Commit and push the update.
+**Step 11.** Add your team's Google Doc's URL (Ensure that the copy link allows access to all users within University of Minnesota) to `README.md` under a "Team Documents" section. Commit and push the update.
 
 ```bash
 git add README.md
@@ -325,6 +349,8 @@ hostname
 
 Expected output: a username and the container hostname provided by the professor. If any team member cannot connect, stop and resolve access before moving on.
 
+**Add a screenshot into your team's Google Docs of the terminal output showing each team member's `whoami` result from inside the container.**
+
 #### Validation Check: Repository Structure Is Correct
 
 Run from the repo root inside the container:
@@ -333,7 +359,7 @@ Run from the repo root inside the container:
 ls -1
 ```
 
-Expected output includes at minimum: `README.md`, `ansible`, `scripts`, `team-charter.md`, `week-1`, `week-2`. If any directory is missing, create it and push the change before running the check script.
+Expected output includes at minimum: `README.md`, `ansible`, `scripts`, `team-charter.md`, `week-1`, `week-2`, `week-3`, `week-4`, `week-5`, `week-6`, `week-7`, `week-8`, `week-9`. If any directory is missing, create it and push the change before running the check script.
 
 #### Validation Check: Ansible Playbook Is Idempotent
 
@@ -348,9 +374,11 @@ Expected output of the second run: every task shows `ok` in the status column, n
 
 If any task shows `changed` on the second run, that task is not idempotent. Identify which task it is and correct the playbook before submitting.
 
+**Add a screenshot into your team's shared Google Docs of the `ansible-playbook` output from the second run showing `changed=0` in the PLAY RECAP.**
+
 #### Validation Check: Google Doc Is Linked and Shared
 
-Open `README.md` and confirm the Google Doc URL is present. Open the URL and confirm: the doc is accessible to those within the University of  Minnesota, and it contains at least the Sprint 1 reflection section with answers to Parts 1, 2, and 3 discussion questions.
+Open `README.md` and confirm the Google Doc URL is present. Open the URL and confirm: the doc is accessible to those within the University of  Minnesota, and it contains at least the Sprint 1 reflection section with answers to Parts 1, 2, and 3 discussion questions. It should also include 2 screenshots expected from this lab.
 
 #### Validation Check: Check Script Passes
 
@@ -369,13 +397,8 @@ Expected: all checks pass. If any check fails, the script will identify which re
 - `ansible/site.yml` committed (runs without error, passes the idempotency check)
 - `ansible/inventory` committed
 - Google Doc created with UMN-wide access, doc URL in `README.md`
-- Google Doc contains Sprint 1 reflection answers for Parts 1, 2, and 3
+- Google Doc contains Sprint 1 reflection answers for Parts 1, 2, and 3. As well as the screenshots throughout the lab.
 - All validation checks pass
-
-**Screenshot requirements (add to the team Google Doc):**
-
-- **Screenshot 1:** Terminal output showing each team member's `whoami` result from inside the container
-- **Screenshot 2:** `ansible-playbook` output from the second run showing `changed=0` in the PLAY RECAP
 
 ---
 
