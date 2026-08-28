@@ -28,7 +28,7 @@ This is the first synchronous lab session. There is no prior sprint to review. U
 
 ### Part 1: Team Roles and Sprint Structure
 
-Before assigning roles, discuss the following questions as a group. You do not need to write your answers yet.
+Before assigning roles, discuss the following questions as a group. You do not need to write your answers.
 
 **Discussion (whole group, before role assignments):**
 
@@ -51,7 +51,7 @@ After the discussion, assign roles for Sprint 1.
 
 **Step 2.** Build your 7-sprint rotation schedule.
 
-Every team member must hold Scrum Master, System Admin, and QA at least once across the seven sprints. With 4-6 members and 7 sprints, plan this now to avoid conflicts later. Create your the table in your Google document in the following format:
+Every team member must hold Scrum Master, System Admin, and QA at least once across the seven sprints. With 4-6 members and 7 sprints, plan this now to avoid conflicts later. Create the table in your Google document in the following format:
 
 ```
 Sprint 1: Scrum Master = ___, System Admin = ___, QA = ___, Developers = ___
@@ -108,7 +108,7 @@ rm -rf temp-week01
 
 > **Why remove `temp-week01/.git` before copying it in?** If you skip that step, you'd end up with a second, independent Git repository nested inside your team's repository. Git would track your team repo but ignore everything inside `temp-week01`, so none of the starter files would actually show up when you check `git status`.
 
-**Step 5.** Go into `README.md` at the repo root and update the markdown file with the following information. Include: your team name, team roster (names), a one-paragraph project description, and a placeholder line for the Google Doc link. You will fill in the link during Part 3.
+**Step 5.** Go into `README.md` at the repo root and update the markdown file with the following information: your team name, team roster (names), and your Google Doc link. Your Google Doc link should be set so everyone within the University of Minnesota Twin Cities organization can access it with the link.
 
 **Step 6.** Modify the `team-charter.md` at the repo root. This file must include all of the following:
 
@@ -130,7 +130,16 @@ You should see output ending in `main -> main`. If you see an authentication err
 
 **Step 8.** The Scrum Master creates a GitHub Project board linked to the repository. Add four columns: Backlog, In Progress, In Review, Done.
 
-**Step 9.** Open Sprint 1 tickets on the board. Create at minimum one ticket per Part of this lab, and one ticket for each major task in Week 2. The Scrum Master owns the board. Developers and the System Admin pull tickets as they work through the steps.
+**Step 9.** Open Sprint 1 tickets on the board. Create at minimum one ticket per Part of this lab. The Scrum Master owns the board. Developers and the System Admin pull tickets as they work through the steps.
+
+Scrum Masters, create the following tickets and put them into the "In Progress" backlog. Your Developers and System Admin will work through the tickets as your team proceeds forward with the lab.
+- Verify container access for every team member
+- Document container baseline in team-charter.md (OS, disk space, installed tools) and commit
+- Install and verify Ansible in container
+- Run playbook and confirm clean execution.
+- Re-run playbook to confirm idempotency and capture screenshot of ouput
+- Commit Ansible files
+- SIGNOFF: Run full validation suite (whoami/hostname screenshots, repo structure check, idempotency screenshot, Doc access/content check, ./scripts/check-week1.sh) and sign off deliverables 
 
 **Discussion (answer in Google Doc, Sprint 1 section):**
 
@@ -173,20 +182,12 @@ Check the Docker daemon status (this is the nested Docker daemon running inside 
 docker info
 ```
 
-**Step 3.** Record your observations in `team-charter.md` under a new section called "Container Baseline." Include: OS name and version, total disk space available, and which of the listed tools are already installed versus missing.
-
-Commit the update:
-
-```bash
-git add team-charter.md
-git commit -m "docs: add container baseline observations to charter"
-git push origin main
-```
+**Step 3.** Record your observations in your Google Docs. Include: OS name and version, total disk space available, and which of the listed tools are already installed versus missing.
 
 **Step 4.** Install Ansible inside the container if it is not already present.
 
 ```bash
-sudo def install -y ansible core
+sudo dnf install ansible-core -y
 ```
 
 Verify the installation succeeded:
@@ -240,8 +241,9 @@ Open `ansible/site.yml` and copy & paste the following:
 
     - name: Ensure EPEL repository is enabled
       dnf:
-        name: epel-release
+        name: https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
         state: present
+        disable_gpg_check: yes
 
     - name: Ensure Ansible is installed
       dnf:
@@ -259,6 +261,13 @@ Open `ansible/site.yml` and copy & paste the following:
         dest: /etc/yum.repos.d/docker-ce.repo
         mode: '0644'
 
+    - name: Remove podman-docker (conflicts with docker-ce's docker binary)
+      dnf:
+        name:
+          - podman-docker
+          - podman
+        state: absent
+
     - name: Ensure Docker is installed
       dnf:
         name:
@@ -274,6 +283,26 @@ Open `ansible/site.yml` and copy & paste the following:
         name: docker
         state: started
         enabled: yes
+
+    - name: Add invoking user to the docker group
+      ansible.builtin.user:
+        name: "{{ lookup('env', 'SUDO_USER') or lookup('env', 'USER') }}"
+        groups: docker
+        append: yes
+
+    - name: Check current Docker CLI context
+      ansible.builtin.command: docker context show
+      become: yes
+      become_user: "{{ lookup('env', 'SUDO_USER') or lookup('env', 'USER') }}"
+      register: docker_current_context
+      changed_when: false
+      failed_when: false
+
+    - name: Reset Docker CLI context to default (in case a stale podman context was left behind)
+      ansible.builtin.command: docker context use default
+      become: yes
+      become_user: "{{ lookup('env', 'SUDO_USER') or lookup('env', 'USER') }}"
+      changed_when: docker_current_context.stdout | default('') != 'default'
 ```
 
 **Step 8.** Run the playbook to verify it executes without errors.
@@ -336,7 +365,7 @@ Note: starting in Week 3, you will install k3d, which uses a separate containerd
 
 ### Validation Checks
 
-**QA runs all validation checks.** Every other team member watches and verifies the output matches what is expected below.
+**QA runs all validation checks.** Every other team member watches and verifies the output matches what is expected below. As you work through the validation checks, access the `qa-report-1.md` file in the docs directory and check it off to validate.
 
 #### Validation Check: All Team Members Can Access the Container
 
@@ -359,7 +388,7 @@ Run from the repo root inside the container:
 ls -1
 ```
 
-Expected output includes at minimum: `README.md`, `ansible`, `scripts`, `team-charter.md`, `week-1`, `week-2`, `week-3`, `week-4`, `week-5`, `week-6`, `week-7`, `week-8`, `week-9`. If any directory is missing, create it and push the change before running the check script.
+Expected output includes at minimum: `README.md`, `ansible`, `scripts`, `docs`, `team-charter.md`, `week-1`, `week-2`, `week-3`, `week-4`, `week-5`, `week-6`, `week-7`, `week-8`, `week-9`. If any directory is missing, create it and push the change before running the check script.
 
 #### Validation Check: Ansible Playbook Is Idempotent
 
@@ -383,6 +412,7 @@ Open `README.md` and confirm the Google Doc URL is present. Open the URL and con
 #### Validation Check: Check Script Passes
 
 ```bash
+chmod +x ./scripts/check-week1.sh
 ./scripts/check-week1.sh
 ```
 
@@ -397,7 +427,7 @@ Expected: all checks pass. If any check fails, the script will identify which re
 - `ansible/site.yml` committed (runs without error, passes the idempotency check)
 - `ansible/inventory` committed
 - Google Doc created with UMN-wide access, doc URL in `README.md`
-- Google Doc contains Sprint 1 reflection answers for Parts 1, 2, and 3. As well as the screenshots throughout the lab.
+- Google Doc contains Sprint 1 reflection answers for Parts 2 and 3. As well as the screenshots throughout the lab.
 - All validation checks pass
 
 ---
