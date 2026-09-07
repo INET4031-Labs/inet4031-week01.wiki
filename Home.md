@@ -92,6 +92,8 @@ inet4031-team-[number]
 
 Replace `[number]` with your assigned team number (provided by the professor). Set visibility to **Public**. Add all teammates as collaborators with **Write** access under Settings > Collaborators.
 
+**Step 2a.** It is heavily recommended to install VSCode onto your computer and the Remote - SSH extension provided by Microsoft in VSCode. This will make your workflow a lot easier and accessible, using VSCode's interface instead of your terminal. Review the Remote - SSH [guide](https://code.visualstudio.com/docs/remote/ssh) to understand how to use it in VSCode.
+
 **Step 3.** Clone your team's repository, then pull in the Week 1 starter files from the course repo. The System Admin leads this step while others verify the output.
 
 ```bash
