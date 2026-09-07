@@ -1,6 +1,6 @@
 ﻿## Week 1: Setup and Team Formation
 
-**Sprint 1 Kickoff | Synchronous**
+**Sprint 1 Kickoff**
 
 ### Overview
 
@@ -434,7 +434,7 @@ Expected: all checks pass. If any check fails, the script will identify which re
 
 ### Sprint Backlog: Preparing for Week 2
 
-Week 2 is asynchronous. Before leaving today's lab session, the Scrum Master ensures the sprint board has the following tickets open in the Backlog column.
+Before leaving today's lab session, the Scrum Master ensures the sprint board has the following tickets open in the Backlog column.
 
 Tickets to open:
 
