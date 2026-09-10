@@ -144,8 +144,8 @@ Scrum Masters, create the following tickets and put them into the "In Progress" 
 - SIGNOFF: Run full validation suite (whoami/hostname screenshots, repo structure check, idempotency screenshot, Doc access/content check, ./scripts/check-week1.sh) and sign off deliverables 
 
 **Discussion (answer in Google Doc, Sprint 1 section):**
-
-- You committed a team charter and project structure before writing a single line of configuration. Why does this ordering matter on a team that operates shared infrastructure?
+_Before discussing, look at your team's actual rotation plan and role assignments from Sprint 1._
+- Your team committed a team charter and project structure, things like ownership boundaries and directory conventions, before writing any configuration. Describe a specific way your Sprint 1 work would have gone differently if that decision had been made informally, mid-sprint, after teammates had already started writing configs on their own assumptions. Would this ordering matter as much if you were the only person who'd ever run this infrastructure?
 - What would happen if two teammates both pushed changes to `team-charter.md` at the same time? What does Git do in that situation, and whose job is it to resolve it?
 
 ---
@@ -345,7 +345,7 @@ Answer the Part 1 and Part 2 discussion questions in the Google Doc now, under a
 
 **Discussion (answer in Google Doc, Sprint 1 section):**
 
-- What would happen to your work if this container were wiped right now? How much of what you built exists in a form that can be recreated automatically?
+- What would happen to your work if this container were wiped right now? Open your Ansible playbook and check: what would running it on a new container actually recover, and what would be missing?
 - What is the difference between a manual setup process and an automated one? Which one is reproducible across all team members, and which one depends on someone remembering what they did?
 
 ---
