@@ -94,18 +94,31 @@ Replace `[number]` with your assigned team number (provided by the professor). S
 
 **Step 2a.** It is heavily recommended to install VSCode onto your computer and the Remote - SSH extension provided by Microsoft in VSCode. This will make your workflow a lot easier and accessible, using VSCode's interface instead of your terminal. Review the Remote - SSH [guide](https://code.visualstudio.com/docs/remote/ssh) to understand how to use it in VSCode.
 
-**Step 3.** Clone your team's repository, then pull in the Week 1 starter files from the course repo. The System Admin leads this step while others verify the output.
+**Step 3.** Everyone will clone your team's repository into their own home directory.
 
 ```bash
 # Clone your team's repository
 git clone https://github.com/[your-org-or-username]/inet4031-team-[number].git
 cd inet4031-team-[number]
+```
 
+**Step 4.** Then, have the System Admin pull in this week's starter files and push the change into your team's repository.
+
+```bash
 # Pull in the Week 1 starter files
 git clone https://github.com/INET4031-Labs/inet4031-week01.git temp-week01
 rm -rf temp-week01/.git
 cp -r temp-week01/. .
 rm -rf temp-week01
+# Then push the starter files into your team's repository
+git add .
+git commit -m "chore: pull in week-1 starter files"
+git push
+```
+
+**Step 4a.** Once that's pushed, everyone else (including the System Admin) will run:
+```bash
+git pull
 ```
 
 > **Why remove `temp-week01/.git` before copying it in?** If you skip that step, you'd end up with a second, independent Git repository nested inside your team's repository. Git would track your team repo but ignore everything inside `temp-week01`, so none of the starter files would actually show up when you check `git status`.
@@ -192,7 +205,7 @@ docker info
 ansible --version
 ```
 
-You should see a version line starting with `ansible [core` or `ansible 2.`.
+You should see a version line starting with `ansible [core` or `ansible 2.`].
 
 **Step 5.** Create the Ansible directory structure inside the repo. The System Admin creates this while Developers observe and QA prepares to verify the output.
 
