@@ -186,13 +186,7 @@ docker info
 
 **Step 3.** Record your observations in your Google Docs. Include: OS name and version, total disk space available, and which of the listed tools are already installed versus missing.
 
-**Step 4.** Install Ansible inside the container if it is not already present.
-
-```bash
-sudo dnf install ansible-core -y
-```
-
-Verify the installation succeeded:
+**Step 4.** Check that Ansible is inside of the container.
 
 ```bash
 ansible --version
