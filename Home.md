@@ -301,25 +301,13 @@ Open `ansible/site.yml` and copy & paste the following:
       changed_when: docker_current_context.stdout | default('') != 'default'
 ```
 
-**Step 8.** Run the playbook to verify it executes without errors.
+**Step 8.** Due to the limitations of your lab environment, we are not going to be running the Ansible playbook you build throughout the semester. Instead, they will live inside of your GitHub repository. It is expected that you fill out your Ansible playbook when the lab calls for it, but you won't be expected to execute them.
 
-```bash
-ansible-playbook -i ansible/inventory ansible/site.yml
-```
-
-Look for the `PLAY RECAP` section at the bottom of the output. You should see `failed=0` and `unreachable=0`.
-
-**Step 9.** Run the playbook a second time without making any changes.
-
-```bash
-ansible-playbook -i ansible/inventory ansible/site.yml
-```
-
-This time, every task should report `ok` rather than `changed`. This confirms the playbook is idempotent: running it twice produces the same end state as running it once.
+Ideally, in the right environment, you would execute the playbook once to view all the changes that occur as a result of your playbook. Then you would run it a second time to practice what's called "idempotency."
 
 > **Enterprise Pattern:** Idempotency is a core requirement for automation in production. If a playbook makes changes on every run, it is not safe to run automatically on a schedule. The `ok` versus `changed` distinction in Ansible output is how you verify idempotency before trusting a playbook in production.
 
-**Step 10.** Commit the Ansible files to the repo.
+**Step 9.** Commit the Ansible files to the repo.
 
 ```bash
 git add ansible/
@@ -327,7 +315,7 @@ git commit -m "feat: initialize site.yml with baseline environment play"
 git push origin main
 ```
 
-**Step 11.** Add your team's Google Doc's URL (Ensure that the copy link allows access to all users within University of Minnesota) to `README.md` under a "Team Documents" section. Commit and push the update.
+**Step 10.** Add your team's Google Doc's URL (Ensure that the copy link allows access to all users within University of Minnesota) to `README.md` under a "Team Documents" section. Commit and push the update.
 
 ```bash
 git add README.md
@@ -385,15 +373,6 @@ ls -1
 ```
 
 Expected output includes at minimum: `README.md`, `ansible`, `scripts`, `docs`, `team-charter.md`, `week-1`, `week-2`, `week-3`, `week-4`, `week-5`, `week-6`, `week-7`, `week-8`, `week-9`. If any directory is missing, create it and push the change before running the check script.
-
-#### Validation Check: Ansible Playbook Is Idempotent
-
-Run the playbook twice in a row without making any changes between runs:
-
-```bash
-ansible-playbook -i ansible/inventory ansible/site.yml
-ansible-playbook -i ansible/inventory ansible/site.yml
-```
 
 Expected output of the second run: every task shows `ok` in the status column, not `changed`. The `PLAY RECAP` line should show `changed=0`.
 
