@@ -133,6 +133,13 @@ git pull
 - One-sentence description of each role
 - Three decisions the team made about how you will operate the container together (for example: who is responsible for committing playbook changes, how you will handle merge conflicts, what your team will do if the container behaves unexpectedly)
 
+**Step 6a.** Login into your GitHub account:
+```
+gh auth login
+```
+
+After you receive your one-time code, go to https://github.com/login/device to input the one-time code. After that, you should be authenticated into your GitHub account.
+
 **Step 7.** Commit and push both files.
 
 ```bash
