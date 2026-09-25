@@ -151,8 +151,6 @@ Scrum Masters, create the following tickets and put them into the "In Progress" 
 - Verify container access for every team member
 - Document container baseline in team-charter.md (OS, disk space, installed tools) and commit
 - Install and verify Ansible in container
-- Run playbook and confirm clean execution.
-- Re-run playbook to confirm idempotency and capture screenshot of ouput
 - Commit Ansible files
 - SIGNOFF: Run full validation suite (whoami/hostname screenshots, repo structure check, idempotency screenshot, Doc access/content check, ./scripts/check-week1.sh) and sign off deliverables 
 
