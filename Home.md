@@ -191,7 +191,7 @@ Check which course-relevant tools are already installed:
 which docker git python3 curl ansible
 ```
 
-Check the Docker daemon status (this is the nested Docker daemon running inside the container):
+Check the Docker daemon status:
 
 ```bash
 docker info
@@ -387,15 +387,9 @@ ls -1
 
 Expected output includes at minimum: `README.md`, `ansible`, `scripts`, `docs`, `team-charter.md`, `week-1`, `week-2`, `week-3`, `week-4`, `week-5`, `week-6`, `week-7`, `week-8`, `week-9`. If any directory is missing, create it and push the change before running the check script.
 
-Expected output of the second run: every task shows `ok` in the status column, not `changed`. The `PLAY RECAP` line should show `changed=0`.
-
-If any task shows `changed` on the second run, that task is not idempotent. Identify which task it is and correct the playbook before submitting.
-
-**Add a screenshot into your team's shared Google Docs of the `ansible-playbook` output from the second run showing `changed=0` in the PLAY RECAP.**
-
 #### Validation Check: Google Doc Is Linked and Shared
 
-Open `README.md` and confirm the Google Doc URL is present. Open the URL and confirm: the doc is accessible to those within the University of  Minnesota, and it contains at least the Sprint 1 reflection section with answers to Parts 1, 2, and 3 discussion questions. It should also include 2 screenshots expected from this lab.
+Open `README.md` and confirm the Google Doc URL is present. Open the URL and confirm: the doc is accessible to those within the University of  Minnesota, and it contains at least the Sprint 1 reflection section with answers to Parts 1, 2, and 3 discussion questions. It should also include the screenshots expected from this lab.
 
 #### Validation Check: Check Script Passes
 
