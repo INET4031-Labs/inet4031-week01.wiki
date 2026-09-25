@@ -152,7 +152,7 @@ Scrum Masters, create the following tickets and put them into the "In Progress" 
 - Document container baseline in team-charter.md (OS, disk space, installed tools) and commit
 - Install and verify Ansible in container
 - Commit Ansible files
-- SIGNOFF: Run full validation suite (whoami/hostname screenshots, repo structure check, idempotency screenshot, Doc access/content check, ./scripts/check-week1.sh) and sign off deliverables 
+- SIGNOFF: Run full validation suite (whoami/hostname screenshots, repo structure check, Doc access/content check, ./scripts/check-week1.sh) and sign off deliverables 
 
 **Discussion (answer in Google Doc, Sprint 1 section):**
 _Before discussing, look at your team's actual rotation plan and role assignments from Sprint 1._
