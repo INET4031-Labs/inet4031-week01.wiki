@@ -167,7 +167,7 @@ Your team has been assigned one shared container for the entire semester. This r
 
 > **Enterprise Pattern:** Large infrastructure teams often share environment access rather than maintaining identical individual environments. The tradeoff is coordination overhead in exchange for consistency. Your shared team container makes that tradeoff explicit.
 
-**Step 1.** Every team member independently verifies they can access the team container using the method the professor provided (SSH or `docker exec`). Do not move forward until everyone on the team can get in.
+**Step 1.** Every team member independently verifies they can access the VM by using the method the professor provided (SSH via assigned address). Do not move forward until everyone on the team can get in.
 
 **Step 2.** The System Admin runs the following commands to document the baseline state of the container. Every other team member should be watching and noting what they see.
 
